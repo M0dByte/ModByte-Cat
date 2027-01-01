@@ -82,6 +82,14 @@ Bilgisayarını ve konsolunu aynı güvenilir ağa bağla. Konsolundaki alıcın
 
 </details>
 
+### Lisans ve marka
+
+ModByte Cat’in kaynak kodu [MIT Lisansı](LICENSE) ile yayımlanır. Telif hakkı © 2027 ModByte.
+
+**“ModByte” adı ve ModByte logoları MIT Lisansı kapsamı dışındadır.** Bu lisans, adı veya logoları kullanma izni vermez.
+
+[Onest](ui/marka/fontlar/LICENSE-Onest.txt) ve [Unbounded](ui/marka/fontlar/LICENSE-Unbounded.txt) yazı tipleri kendi SIL Open Font License 1.1 koşullarına tabidir.
+
 [Başa dön](#top) · [English](#english)
 
 <a name="english"></a>
@@ -150,6 +158,14 @@ Connect your computer and console to the same trusted network. Make sure the rec
 - **Interrupted transfer** shows the number of bytes sent. Prepare the receiver again, then press **SEND**. Cancelling a pending connection may take up to five seconds.
 
 </details>
+
+### License and branding
+
+ModByte Cat’s source code is available under the [MIT License](LICENSE). Copyright © 2027 ModByte.
+
+**The “ModByte” name and ModByte logos are excluded from the MIT License.** This license grants no permission to use the name or logos.
+
+The [Onest](ui/marka/fontlar/LICENSE-Onest.txt) and [Unbounded](ui/marka/fontlar/LICENSE-Unbounded.txt) fonts retain their respective SIL Open Font License 1.1 terms.
 
 [Back to top](#top) · [Türkçe](#turkce)
 
