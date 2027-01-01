@@ -1,0 +1,30 @@
+name: Portable 1.0.1 verification
+on:
+  push:
+    branches: [qa/portable-1.0.1]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v5
+        with:
+          name: ModByte-Cat-Windows
+          path: packages
+          github-token: ${{ github.token }}
+          run-id: 53165360604
+      - run: python -m pip install --only-binary=:all: pywinauto==0.6.9
+      - name: Verify the native portable window
+        run: python -u tests/portable_window.py
+        env:
+          MB_HOST: ${{ runner.environment }}
+          PYTHONUTF8: '1'
