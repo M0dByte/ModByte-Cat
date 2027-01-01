@@ -22,7 +22,7 @@ jobs:
           path: packages
           github-token: ${{ github.token }}
           run-id: 53165360604
-      - run: python -m pip install --only-binary=:all: pywinauto==0.6.9
+      - run: "python -m pip install --only-binary=:all: pywinauto==0.6.9"
       - name: Verify the native portable window
         run: python -u tests/portable_window.py
         env:
