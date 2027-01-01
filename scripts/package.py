@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import plistlib
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "packages"
@@ -76,8 +77,16 @@ def build():
     sanitize_build()
     OUTPUT.mkdir(exist_ok=False)
     target = "x86_64-pc-windows-msvc" if WIN else "universal-apple-darwin"
-    run("npm.cmd" if WIN else "npm", "run", "tauri", "--", "build", "--target",target,
-        "--bundles", "nsis" if WIN else "app")
+    for attempt in range(3):
+        try:
+            run("npm.cmd" if WIN else "npm", "run", "tauri", "--", "build",
+                "--target", target, "--bundles", "nsis" if WIN else "app")
+            break
+        except subprocess.CalledProcessError:
+            # A transient NSIS download failure can occur after the EXE is built.
+            if not WIN or attempt == 2:
+                raise
+            time.sleep(15 * (attempt + 1))
     release=ROOT/"src-tauri"/"target"/target/"release"
     if WIN:
         exe=release/"modbyte-cat.exe"
@@ -95,7 +104,10 @@ def build():
             info=plistlib.load(f)
         assert info["CFBundleIdentifier"]=="com.modbyte.cat" and info["NSLocalNetworkUsageDescription"]
         binary=app/"Contents"/"MacOS"/info["CFBundleExecutable"]
-        run("lipo","-verify_arch","x86_64","arm64",binary)
+        archs = subprocess.check_output(["lipo", "-archs", binary], text=True).split()
+        if set(archs) != {"x86_64", "arm64"}:
+            raise RuntimeError("Expected a universal Intel and Apple Silicon executable")
+        print("Verified architectures:", *archs)
         run("codesign","--verify","--strict","--deep",app)
         signature=subprocess.run(["codesign","-dv","--verbose=4",app],capture_output=True,text=True,check=True)
         assert "Signature=adhoc" in signature.stderr
