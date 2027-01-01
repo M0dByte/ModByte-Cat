@@ -1,10 +1,23 @@
-# ModByte Cat 1.0.0 · Test raporu
+# ModByte Cat · Test raporu
 
 1 Ocak 2027 · Kaynak sürümü · macOS arm64 · [English](#english)
 
 **Durum** — TypeScript ve Rust derlendi. Apple Silicon üzerinde Tauri geliştirme derlemesi ve `cargo check --locked` başarılı oldu. Dağıtım paketlerinin denetim sonuçları [GitHub Actions](https://github.com/M0dByte/ModByte-Cat/actions/workflows/packages.yml) sayfasında yer alır.
 
-## Gerçekleştirilen kontroller
+## 1.0.1 için ek kontroller
+
+- Finder arka planındaki iki etiket alanı, standart ve Retina çözünürlüklerinde açık mavi. Uygulama ve Uygulamalar klasörü aynı konumda. Görsel, pencere ve klasör bağlantısı için üç yerel test geçti.
+- Yerel TCP alıcısı bağlantıyı kabul ettikten sonra veri okumayı bıraktı. Aktarım ilerleme olmadığı için durdu. Elle başlatılan sonraki aktarım başarılı oldu.
+- Arayüz simülasyonu, ana ekran ve Hakkında bölümünden YouTube, Telegram ve X komutlarını doğruladı. Bağlantı zaman aşımı, 15 saniyelik duraklama ve macOS yerel ağ izni hataları ayrı ayrı sınandı.
+- macOS iş akışı, bağlı disk görüntüsündeki uygulamayı geçici bir klasöre kopyalayıp içeriğini karşılaştırır ve imzayı yeniden doğrular. Bu adım Finder’da fareyle sürükleme hareketini sınamaz.
+
+### 1.0.0 paketleriyle yapılan cihaz testleri
+
+Apple Silicon üzerinde Finder’da disk görüntüsü açıldı. Uygulamalar bağlantısı ve kopyalanan uygulama doğrulandı. Yerel alıcıya 1 MiB ve 100 MiB gönderildi ve özetler karşılaştırıldı. İptal, yeniden gönderme ve bağlantı hataları denendi.
+
+Paylaşılan Windows test raporuna göre kurulumlu ve taşınabilir x64 paketlerinin her biri 13 temel kontrolden geçti. Taşınabilir sürümde sosyal bağlantıların tarayıcıda açılması ve zaman aşımı ayrıca tekrarlanmadı. Fiziksel konsol ve macOS yerel ağ izin penceresi bu sonuçların kapsamı dışında.
+
+## 1.0.0 kaynak kodu kontrolleri
 
 | Kontrol | Sonuç | Kapsam |
 | --- | --- | --- |
@@ -25,20 +38,22 @@ Yerel alıcı 127.0.0.1 üzerinde 1 bayt, 1 MiB ve 100 MiB aldı. Kapalı port, 
 
 Finder düzeni için gerçek bir geçici `.DS_Store` dosyasına iki simgenin konumları ile örnek pencere verileri yazıldı ve geri okundu. Bu testte disk görüntüsü bağlanmadı.
 
-## Bekleyen kontroller
-
-- Gerçek PS4 veya PS5, macOS izin ekranı, Windows 10/11 ve WebView2 kurulum davranışı doğrulanmadı.
-
-## Paketler çıktıktan sonra elle denenecekler
-
-1. Windows’ta hem taşınabilir uygulamayı hem kurucuyu aç. macOS’ta disk görüntüsünden Uygulamalar’a sürükle. Mümkünse Intel ve Apple Silicon üzerinde ayrı ayrı dene.
-2. Türkçe ve İngilizcede yazıların kesilmediğini, klavye odağını, hareket azaltmayı ve kanal bağlantılarını kontrol et. Yayın modunu açıp uygulamayı kapat ve yeniden aç. IP ve konsol adları gizli kalmalı.
-3. Kendi cihazında dosya seçme, sürükleme, gönderme, iptal ve elle yeniden denemeyi kontrol et. Gönderim sonucunu konsoldan doğrula.
-4. macOS’ta ilk bağlantı iznini ve izin kapalıyken hata metnini kontrol et. Yerel Ağ ayarları düğmesinin doğru bölümü açtığını doğrula.
-
 <a name="english"></a>
 
 ## English
+
+### Additional checks for 1.0.1
+
+- Both Finder label areas have a light blue background at standard and Retina resolutions. All three local layout tests passed.
+- A loopback receiver accepted a TCP connection and stopped reading. The sender reported a stalled transfer. A manually started transfer then succeeded.
+- Simulated UI tests checked all three social link commands in the footer and About dialog, connection and idle timeouts, and the macOS network permission error.
+- The macOS workflow copies the mounted app to a temporary folder, compares its contents and verifies its signature again. This step does not exercise a mouse drag in Finder.
+
+### Device checks on the 1.0.0 packages
+
+On Apple silicon, Finder opened the disk image. The Applications link and copied app were verified. Local 1 MiB and 100 MiB transfers matched their source hashes. Cancellation, retry and connection errors were exercised.
+
+The supplied Windows report recorded 13 passing checks per x64 package. External browser links and timeouts were not separately repeated on the portable build. Physical consoles and the native macOS local network prompt remain unverified.
 
 **1 January 2027 · Source version 1.0.0 · macOS arm64**
 

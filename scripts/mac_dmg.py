@@ -64,5 +64,11 @@ def create_image(app, destination, audit):
             audit(volume / ".DS_Store")
             subprocess.run(["codesign", "--verify", "--strict", "--deep", volume / APP],
                            check=True)
+            # Check the copied bundle without changing the runner's Applications folder.
+            installed = Path(directory) / APP
+            subprocess.run(["ditto", volume / APP, installed], check=True)
+            subprocess.run(["diff", "-qr", volume / APP, installed], check=True)
+            subprocess.run(["codesign", "--verify", "--strict", "--deep", installed],
+                           check=True)
         finally:
             subprocess.run(["hdiutil", "detach", volume], check=True)

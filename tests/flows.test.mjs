@@ -36,7 +36,12 @@ class E {
     focus() { }
     scrollIntoView() { }
     hasAttribute(k) { return k in this.attrs; }
-    cloneNode() { return new E(this.tag, this.attrs); }
+    closest(selector) { return this.matches(selector) ? this : this.parent?.closest(selector); }
+    cloneNode(deep) {
+        const copy = new E(this.tag, { ...this.attrs });
+        if (deep) copy.append(...this.children.map(child => child.cloneNode(true)));
+        return copy;
+    }
     showModal() { this.open = true; }
     close() { this.open = false; this.onclose?.(); }
     click() { if (!this.disabled)
@@ -52,10 +57,14 @@ class E {
             return false;
     } return true; }
 }
-for (let [t, a, i] of rows)
-    elements.push(new E(t, a, elements[i]));
+for (let [t, a, i] of rows) {
+    const item = new E(t, a, elements[i]);
+    elements[i]?.append(item);
+    elements.push(item);
+}
 const many = s => elements.filter(e => s.split(',').some(x => e.is(x))), one = s => { let e = many(s)[0]; assert(e, 'Missing ' + s); return e; };
-const doc = { documentElement: one('html'), querySelector: one, querySelectorAll: many, createElement: t => new E(t), addEventListener: () => { } };
+const doc = { documentElement: one('html'), querySelector: one, querySelectorAll: many, createElement: t => new E(t),
+    addEventListener(type, fn) { this['on' + type] = fn; } };
 test('bridge simulation: cancel, retry, failure, privacy, ELF warning and save', async () => {
     const events = {}, calls = [];
     let pending, suspicious = false;
@@ -73,6 +82,7 @@ test('bridge simulation: cancel, retry, failure, privacy, ELF warning and save',
             } },
         event: { listen: async (name, fn) => { events[name] = fn; } }
     };
+    globalThis.Element = E;
     globalThis.document = doc;
     globalThis.window = { __TAURI__: bridge };
     globalThis.requestAnimationFrame = fn => fn();
@@ -84,6 +94,18 @@ test('bridge simulation: cancel, retry, failure, privacy, ELF warning and save',
     await tick();
     assert.equal(one('#state').textContent, 'Hazır');
     assert.ok(one('#send').disabled);
+    const checkLinks = async container => {
+        const before = calls.length;
+        for (const target of container.children) {
+            doc.onclick({ target });
+            await tick();
+        }
+        assert.deepEqual(calls.slice(before), ['YouTube', 'Telegram', 'X'].map(link => ['open_link', { link }]));
+    };
+    await checkLinks(one('footer .links'));
+    await click('#about');
+    await checkLinks(one('#panel').children.at(-1));
+    await click('#dismiss');
     many('[data-system]')[1].click();
     assert.equal(one('#port').value, '9090');
     value('#ip', '192.168.1.25');
@@ -133,4 +155,26 @@ test('bridge simulation: cancel, retry, failure, privacy, ELF warning and save',
     pending.resolve('ok');
     await tick();
     assert.equal(one('#state').textContent, 'Sent');
+    suspicious = false;
+    await click('#choose');
+    for (const [problem, count, message] of [
+        ['permission', 0, /Local Network/],
+        ['timeout', 0, /reach the console/],
+        ['stalled', 8192, /15 seconds.*8192 bytes/]
+    ]) {
+        const before = attempts();
+        await click('#send');
+        pending.reject([problem, count]);
+        await tick();
+        assert.equal(one('#state').textContent, 'Error');
+        assert.match(one('#detail').textContent, message);
+        assert.equal(one('#settings').hasAttribute('hidden'), problem !== 'permission');
+        if (problem === 'permission') {
+            await click('#settings');
+            assert.deepEqual(calls.at(-1), ['open_link', { link: 'settings' }]);
+        }
+        assert.equal(attempts(), before + 1);
+    }
+    await click('#lang');
+    assert.match(one('#detail').textContent, /15 saniye.*8192 bayt/);
 });

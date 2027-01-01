@@ -1,8 +1,10 @@
 """Offline Rust tests, SHA-256 checks, optional independent loopback tests."""
 import hashlib
 import os
+import socket
 import subprocess
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -33,6 +35,27 @@ def check_tcp(driver, source, output, mode="normal"):
         else:
             assert 0 < int(result.stdout.split()[1]) < source.stat().st_size
         print("TCP", mode, source.stat().st_size, result.stdout.strip(), flush=True)
+
+
+def check_stall(driver, source):
+    # Accept the connection but leave the receive buffer full throughout the test.
+    with listener() as server:
+        server.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 8192)
+        with subprocess.Popen([driver, source, str(server.getsockname()[1])],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as proc:
+            try:
+                start = time.monotonic()
+                with server.accept()[0]:
+                    out, err = proc.communicate(timeout=35)
+                elapsed = time.monotonic() - start
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.communicate()
+        assert proc.returncode == 2 and out.startswith("stalled "), (out, err)
+        assert 0 < int(out.split()[1]) < source.stat().st_size, out
+        assert elapsed >= 15, elapsed
+        print(f"TCP stalled after {elapsed:.2f}s, partial write confirmed", flush=True)
 
 
 def run(d):
@@ -75,6 +98,8 @@ def run(d):
     for mode in ("reset", "cancel"):
         check_tcp(driver, sources[-1], d / mode, mode)
         check_tcp(driver, sources[0], d / ("retry-" + mode))
+    check_stall(driver, sources[-1])
+    check_tcp(driver, sources[0], d / "retry-stall")
 
 
 if __name__ == "__main__":

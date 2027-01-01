@@ -294,7 +294,7 @@ function bind() {
     $('#help').onclick = () => { openPanel(t('ip')); panel.append(node('p', t('path' + system))); };
     $('#about').onclick = () => {
         openPanel('modbyte cat');
-        panel.append(node('strong', 'ModByte · 1.0.0'), node('p', t('intro')), $('footer .links').cloneNode(true));
+        panel.append(node('strong', 'ModByte · 1.0.1'), node('p', t('intro')), $('footer .links').cloneNode(true));
     };
     $('#settings').onclick = () => void openLink('settings');
     document.addEventListener('click', event => {
