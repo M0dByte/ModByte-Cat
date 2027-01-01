@@ -58,10 +58,24 @@ def run(proc, sample):
                 wait_for(lambda: field(key).get_value() == value, key + " value", 6)
                 print("Confirmed", key)
             button("choose").invoke()
-            picker = Desktop(backend="win32").window(process=proc.pid, class_name="#32770")
-            picker.wait("visible", timeout=15)
-            picker.child_window(class_name="Edit", found_index=0).set_edit_text(str(sample))
-            picker.child_window(control_id=1, class_name="Button").click()
+            picker = desk.window(process=proc.pid, class_name="#32770")
+            picker.wait("visible enabled ready", timeout=15)
+            def filename_control():
+                fields = picker.descendants(control_type="Edit")
+                return next((e for e in fields if "file name" in e.window_text().lower()
+                             or e.element_info.automation_id == "1148"), None)
+            try:
+                namebox = wait_for(filename_control, "File name", 8)
+                namebox.set_focus()
+                namebox.set_edit_text(str(sample))
+                wait_for(lambda: str(filename_control().get_value()) == str(sample), "File path")
+                picker.child_window(auto_id="1", control_type="Button").invoke()
+                picker.wait_not("visible", timeout=10)
+            except Exception:
+                if picker.exists():
+                    print("File controls", [(e.window_text()[:25], e.element_info.automation_id) for e in
+                           picker.descendants() if e.element_info.control_type in ("Edit", "Button")][:25])
+                raise
             wait_for(lambda: button("send") and button("send").is_enabled(), "File selection")
             button("send").invoke()
             with server.accept()[0]:
@@ -118,13 +132,13 @@ def run(proc, sample):
     assert transfer_ok and seen == 3, (transfer_ok, seen)
 
 
-with tempfile.TemporaryDirectory() as tmp:
+with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
     sample = Path(tmp) / "ModByte test.bin"
     sample.write_bytes(os.urandom(16 * 1024 * 1024))
     child = subprocess.Popen([str(app)], env={
         **os.environ,
         "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS": "--force-renderer-accessibility",
-        "WEBVIEW2_USER_DATA_FOLDER": str(Path(tmp) / "view"),
+        "WEBVIEW2_USER_DATA_FOLDER": str(Path(os.environ["RUNNER_TEMP"]) / "ModByteWebView"),
     })
     try:
         run(child, sample)
