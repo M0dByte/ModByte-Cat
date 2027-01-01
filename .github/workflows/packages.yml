@@ -1,6 +1,12 @@
 name: ModByte Cat
 on:
   workflow_dispatch:
+    inputs:
+      mac_runner:
+        description: macOS build host
+        type: choice
+        default: macos-26-intel
+        options: [macos-26-intel, macos-15, macos-latest]
   push:
     branches: [main, build/modbyte-cat]
     tags: ['v*']
@@ -11,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest, "${{ inputs.mac_runner == 'macos-15' && 'macos-15' || inputs.mac_runner == 'macos-latest' && 'macos-latest' || 'macos-26-intel' }}"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     env:
@@ -49,6 +55,12 @@ jobs:
           python tests/dmg_layout.py
       - name: Package and inspect
         run: python scripts/package.py
+      - name: Test portable and installed Windows application
+        if: runner.os == 'Windows'
+        env:
+          MB_HOST: ${{ runner.environment }}
+        shell: pwsh
+        run: ./tests/windows_smoke.ps1
       - uses: actions/upload-artifact@v7
         with:
           name: ModByte-Cat-${{ runner.os }}

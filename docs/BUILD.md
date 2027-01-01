@@ -56,6 +56,12 @@ Get-FileHash -Algorithm SHA256 .\ModByte-Cat-Setup-x64.exe
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
+## Windows · EXE
+
+GitHub’ın geçici Windows makinesi taşınabilir uygulamayı açar, kurucuyu ayrı bir klasörde sessizce çalıştırır ve kurulan dosyanın SHA-256 değerini karşılaştırır. Her iki uygulama penceresinin yanıt verdiğini kontrol eder. Windows 10 ve 11’de etkileşimli kurulum ayrıca denenmelidir.
+
+The disposable Windows runner launches the portable app, runs the installer silently into a fresh folder, compares the installed executable against the portable file and checks that both windows respond. The interactive setup still needs a manual test on Windows 10 and 11.
+
 ## macOS · DMG
 
 GitHub Actions, Universal uygulamayı Tauri ile derler. Ardından dmgbuild 1.6.7, ModByte Cat uygulaması ve `/Applications` bağlantısını aynı disk görüntüsüne yerleştirir. Finder ayarları `src-tauri/dmg/settings.py`, çift çözünürlüklü arka plan `src-tauri/dmg/ModByte.tiff` dosyasındadır. `python3 tests/dmg_layout.py` ile yerleşimi çevrimdışı denetleyebilirsin.
