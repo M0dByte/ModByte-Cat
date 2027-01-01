@@ -1,0 +1,16 @@
+{
+  "name": "modbyte-cat",
+  "version": "1.0.0",
+  "private": true,
+  "author": "ModByte",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/assets.mjs",
+    "test": "npm run build && node --test tests/ui.test.mjs tests/flows.test.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.8.0",
+    "typescript": "5.9.3"
+  }
+}

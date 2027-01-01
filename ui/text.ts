@@ -1,0 +1,32 @@
+export const labels: Record<string, [
+    string,
+    string
+]> = {
+    local: ['Konsolun yerel ağdaki IPv4 adresini gir.', 'Enter the console’s local IPv4 address.'],
+    refused: ["Konsol bulundu ama yükleyici dinlemiyor. Konsolda jailbreak'i çalıştır, yükleyicinin açık olduğundan emin ol, sonra yeniden gönder.", "Console found, but the loader is not listening. Make sure your console is jailbroken and the loader is open, then send again."],
+    permission: ["macOS yerel ağ iznini vermemiş olabilir. Sistem Ayarları > Gizlilik ve Güvenlik > Yerel Ağ bölümünde ModByte Cat'i aç.", "macOS may be blocking local network access. Enable ModByte Cat in System Settings > Privacy & Security > Local Network."],
+    settings: ['Yerel Ağ ayarlarını aç', 'Open Local Network settings'], details: ['Ayrıntılar', 'Details'],
+    confirm: ['Bu dosya ELF gibi görünmüyor, yine de gönderilsin mi?', 'This file does not look like an ELF file. Send it anyway?'],
+    warn: ['dosya uyarısı', 'file warning'], yes: ['Yine de gönder', 'Send anyway'], no: ['Vazgeç', 'Go back'],
+    broken: ['Bağlantı kesildi. {n} bayt gönderildi. Yeniden gönder.', 'Connection lost. {n} bytes sent. Send the file again.'],
+    stalled: ['15 saniye boyunca ilerleme olmadı. {n} bayt gönderildi. Bağlantıyı kontrol edip yeniden gönder.', 'No progress for 15 seconds. {n} bytes sent. Check the connection and try again.'],
+    readError: ['Dosya okunamadı. Erişim iznini kontrol edip yeniden seç.', 'Could not read the file. Check permissions and choose it again.'],
+    changed: ['Dosya değişti. Yeniden seç.', 'File changed. Select it again.'],
+    network: ['Bağlantı kurulamadı. Ağ ayarlarını kontrol edip yeniden gönder.', 'Connection failed. Check network settings and try again.'],
+    busy: ['Bir işlem sürüyor. Tamamlanmasını bekle.', 'An operation is in progress. Wait until it finishes.'],
+    stopping: ['İptal ediliyor', 'Cancelling'], prefError: ['Ayarlar okunamadı veya kaydedilemedi. Uygulama klasörü izinlerini kontrol et.', 'Cannot read or save preferences. Check permissions on the app settings folder.'],
+    linkError: ['Bağlantı açılamadı. Varsayılan tarayıcıyı veya sistem ayarlarını kontrol et.', 'Could not open this link. Check the default browser or system settings.'],
+    intro: ['Kendi konsoluna yerel ağdan dosya gönderir. Sony ile bağlantısı yoktur.', 'Send files to your own console on the local network. Not affiliated with Sony.'],
+    mode: ['Yayın modu', 'Stream mode'], console: ['konsol', 'console'], saved: ['Kayıtlı konsollar', 'Saved consoles'], other: ['Diğer', 'Other'],
+    ip: ['ip adresi', 'ip address'], help: ['Nereden bulurum?', 'Where do I find it?'], file: ['dosya', 'file'], drop: ['Dosyayı buraya bırak', 'Drop your file here'], or: ['veya', 'or'], browse: ['dosya seç', 'choose a file'],
+    send: ['GÖNDER', 'SEND'], cancel: ['İPTAL', 'CANCEL'], ready: ['Hazır', 'Ready'], needBoth: ['IP adresini gir ve dosya seç.', 'Enter an IP address and choose a file.'], needIP: ['Konsolun IP adresini gir.', 'Enter the console’s IP address.'], needFile: ['Göndermek için bir dosya seç.', 'Choose a file to send.'],
+    chosen: ['Göndermek için GÖNDER’e bas.', 'Press SEND to begin.'], tag: ['jailbreak, mod ve teknoloji videoları', 'jailbreak, modding and tech videos'], remove: ['Dosyayı kaldır', 'Remove file'], close: ['Kapat', 'Close'], about: ['hakkında', 'about'], connecting: ['Bağlanıyor', 'Connecting'], progress: ['Gönderiliyor', 'Sending'], sent: ['Gönderildi', 'Sent'], done: ['Dosya konsola gönderildi. Konsolun ekranına bak.', 'File sent to the console. Check the console screen.'],
+    failed: ['Hata', 'Error'], timeout: ['Konsola ulaşılamadı. IP adresini ve iki cihazın aynı ağda olduğunu kontrol et.', 'Couldn’t reach the console. Check the IP address and make sure both devices are on the same network.'],
+    stopped: ['İptal edildi', 'Cancelled'], retry: ['Tekrar denemek için GÖNDER’e bas.', 'Press SEND to try again.'], badIP: ['Geçerli bir IPv4 adresi gir.', 'Enter a valid IPv4 address.'], badPort: ['1 ile 65535 arasında bir port numarası gir.', 'Enter a port number from 1 to 65535.'], badFile: ['Tek bir .elf veya .bin dosyası seç.', 'Choose a single .elf or .bin file.'], zero: ['Bu dosya boş. Başka bir dosya seç.', 'This file is empty. Choose another file.'],
+    save: ['Konsolu kaydet', 'Save console'], giveName: ['Konsol adı', 'Console name'], store: ['Kaydet', 'Save'], none: ['Henüz kayıtlı konsol yok. Kaydetmek için IP adresinin yanındaki yer imi düğmesini kullan.', 'No saved consoles yet. Use the bookmark next to the IP address to save one.'],
+    full: ['En fazla 5 konsol kaydedebilirsin. Yeni bir konsol için önce bir kaydı sil.', 'You can save up to 5 consoles. Remove one before saving another.'], del: ['Sil', 'Remove'], number: ['Konsol', 'Console'], protected: ['Yayın modu açık. Konsola ad vermek için yayın modunu kapat.', 'Stream mode is on. Turn it off to name a console.'],
+    path0: ['PS5’te Ayarlar › Sistem › Konsol Bilgileri yolunu izle. IP adresi satırındaki değeri gir.', 'On PS5, open Settings › System › Console Information. Enter the value shown under IP Address.'],
+    path1: ['PS4’te Ayarlar › Ağ › Bağlantı Durumunu Görüntüle yolunu izle. IP adresi satırındaki değeri gir.', 'On PS4, open Settings › Network › View Connection Status. Enter the IP address shown there.'],
+    path2: ['Cihazın ağ ayarlarını aç ve etkin bağlantının IPv4 adresini bul.', 'Open the device’s network settings and look for the IPv4 address of the active connection.'],
+    example: ['Örn. 192.168.1.25', 'e.g. 192.168.1.25'], edit: ['Dosyayı değiştir', 'Replace file'], on: ['açık', 'on'], off: ['kapalı', 'off'], check: ['Bilgileri kontrol et', 'Check your entries']
+};

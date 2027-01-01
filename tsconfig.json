@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "module": "ES2022",
+    "lib": [
+      "ES2021",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "strict": true,
+    "rootDir": "ui",
+    "outDir": "dist",
+    "removeComments": true,
+    "noEmitOnError": true
+  },
+  "include": [
+    "ui/**/*.ts"
+  ]
+}

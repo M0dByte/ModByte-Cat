@@ -1,0 +1,61 @@
+{
+  "productName": "ModByte Cat",
+  "version": "1.0.0",
+  "identifier": "com.modbyte.cat",
+  "build": {
+    "beforeBuildCommand": "npm run build",
+    "beforeDevCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "ModByte Cat",
+        "width": 480,
+        "height": 700,
+        "minWidth": 380,
+        "minHeight": 580,
+        "center": true,
+        "dragDropEnabled": true,
+        "devtools": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; font-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis",
+      "dmg"
+    ],
+    "publisher": "ModByte",
+    "copyright": "Copyright ModByte",
+    "icon": [
+      "icons/icon.png",
+      "icons/simge.icns",
+      "icons/simge.ico"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "signingIdentity": "-"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "English",
+          "Turkish"
+        ],
+        "displayLanguageSelector": true
+      }
+    }
+  }
+}

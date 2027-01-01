@@ -1,0 +1,52 @@
+name: ModByte Cat
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, build/modbyte-cat]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+      CARGO_INCREMENTAL: "0"
+      MACOSX_DEPLOYMENT_TARGET: "13.0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Stable Rust
+        run: rustup toolchain install stable --profile minimal
+      - run: rustup default stable
+      - if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Dependencies
+        run: npm install --no-audit --no-fund
+      - name: TypeScript and UI tests
+        run: npm test
+      - name: File and TCP tests
+        run: python tests/check.py
+      - name: Desktop integration
+        run: cargo check --manifest-path src-tauri/Cargo.toml
+      - name: Package and inspect
+        run: python scripts/package.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ModByte-Cat-${{ runner.os }}
+          path: packages/*
+          if-no-files-found: error
+          retention-days: 14
