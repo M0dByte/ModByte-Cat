@@ -19,13 +19,13 @@
 
 ## Türkçe
 
-**1.0.0 · Kaynak kod** &nbsp; Windows ve macOS paketleri henüz doğrulanmadı. [Test raporunu incele](TESTLER.md) veya [derleme adımlarına geç](docs/BUILD.md).
+**1.0.0** &nbsp; [Windows ve macOS paketleri](https://github.com/M0dByte/ModByte-Cat/actions/workflows/packages.yml) · GitHub’a giriş yapıp son başarılı derlemenin **Artifacts** bölümünü aç. [Test raporunu incele](TESTLER.md) veya [derleme adımlarına geç](docs/BUILD.md).
 
 ModByte Cat yalnızca seçtiğin dosyayı kendi konsoluna gönderir. Uygulama jailbreak yapmaz, içinde payload ya da oyun yoktur. Sony ile bağlantısı yoktur.
 
 ### İlk açılış
 
-Paketler hazır olduğunda işletim sistemine uygun dosyayı seç. Önce dosyanın SHA-256 değerini güvenilir derlemenin `SHA256SUMS.txt` kaydıyla karşılaştır. Değerler farklıysa, sistem zararlı yazılım tespit ederse veya kurum politikası uygulamayı engellerse dur. Sistem korumasını açık tut.
+İşletim sistemine uygun dosyayı seç. Önce dosyanın SHA-256 değerini güvenilir derlemenin `SHA256SUMS.txt` kaydıyla karşılaştır. Değerler farklıysa, sistem zararlı yazılım tespit ederse veya kurum politikası uygulamayı engellerse dur. Sistem korumasını açık tut.
 
 <details>
 <summary><strong>Windows 10 / 11 · x64</strong> — Taşınabilir uygulama ve kurulum</summary>
@@ -86,13 +86,13 @@ Bilgisayarını ve konsolunu aynı güvenilir ağa bağla. Konsolundaki alıcın
 
 ## English
 
-**1.0.0 · Source code** &nbsp; Windows and macOS packages are still awaiting verification. [Review the test results](TESTLER.md#english) or [build from source](docs/BUILD.md).
+**1.0.0** &nbsp; [Windows and macOS packages](https://github.com/M0dByte/ModByte-Cat/actions/workflows/packages.yml) · Sign in to GitHub and open **Artifacts** on the latest successful run. [Review the test results](TESTLER.md#english) or [build from source](docs/BUILD.md).
 
 ModByte Cat sends only the file you select to your own console. It does not jailbreak consoles and includes no payloads or games. It is independent of Sony.
 
 ### First launch
 
-Once packages are available, choose the file for your operating system. Compare its SHA-256 digest with `SHA256SUMS.txt` from a trusted build. Stop if the values differ, your system detects malware, or your organization blocks the app. Keep system protections enabled.
+Choose the file for your operating system. Compare its SHA-256 digest with `SHA256SUMS.txt` from a trusted build. Stop if the values differ, your system detects malware, or your organization blocks the app. Keep system protections enabled.
 
 <details>
 <summary><strong>Windows 10 / 11 · x64</strong> — Portable app and installer</summary>

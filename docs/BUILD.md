@@ -1,15 +1,15 @@
 # Derleme ve test / Build and test
 
-**Gereksinimler / Prerequisites** · Node.js 22+, npm, Rust stable with rustup, Python 3.11+. Windows requires Visual Studio C++ Build Tools, Windows SDK and WebView2. macOS requires Xcode Command Line Tools. See [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
+**Gereksinimler / Prerequisites** · Node.js 22+, npm, Rust stable (1.97+) with rustup, Python 3.11+. Windows requires Visual Studio C++ Build Tools, Windows SDK and WebView2. macOS requires Xcode Command Line Tools. See [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/).
 
 **Windows PowerShell** · Proje kökünde / From the project root
 
 ```powershell
 rustup target add x86_64-pc-windows-msvc
-npm install
+npm ci
 npm test
 python tests/check.py
-cargo check --manifest-path src-tauri/Cargo.toml
+cargo check --locked --manifest-path src-tauri/Cargo.toml
 npm run tauri -- build --no-bundle --target x86_64-pc-windows-msvc
 ```
 
@@ -17,18 +17,18 @@ npm run tauri -- build --no-bundle --target x86_64-pc-windows-msvc
 
 ```sh
 rustup target add aarch64-apple-darwin x86_64-apple-darwin
-npm install
+npm ci
 npm test
 python3 tests/check.py
-cargo check --manifest-path src-tauri/Cargo.toml
+cargo check --locked --manifest-path src-tauri/Cargo.toml
 MACOSX_DEPLOYMENT_TARGET=13.0 npm run tauri -- build --no-bundle --target universal-apple-darwin
 ```
 
 Geliştirme için / Development run — `npm run tauri -- dev`
 
-Yerel çıktılar yalnız geliştirme ve deneme içindir. Paylaşma. Bağımlılık kilitleri ilk başarılı çevrimiçi kurulumda üretilir. package-lock.json ve src-tauri/Cargo.lock dosyalarını doğrulayıp sonraki derlemeler için depoya ekle.
+Yerel derlemeler geliştirme ve test içindir. Dağıtım paketlerini GitHub Actions üretir. Node ve Rust bağımlılıkları `package-lock.json` ve `src-tauri/Cargo.lock` dosyalarında sabitlenmiştir.
 
-Local builds are for development only. Keep them private. Review and commit package-lock.json and src-tauri/Cargo.lock after the first successful online resolution.
+Use local builds for development and testing. GitHub Actions produces the distribution files. The repository pins dependencies in `package-lock.json` and `src-tauri/Cargo.lock`.
 
 **Sahte alıcı / Test receiver**
 
