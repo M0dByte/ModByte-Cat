@@ -1,6 +1,6 @@
 # ModByte Cat 1.0.0 · Test raporu
 
-1 Ocak 2027 · Kaynak sürümü · macOS arm64
+1 Ocak 2027 · Kaynak sürümü · macOS arm64 · [English](#english)
 
 **Durum** — TypeScript derlendi. Bağımsız Rust aktarım kodu derlendi. Masaüstü uygulamasının tamamı ve dağıtım paketleri henüz doğrulanmadı. Arşivde EXE veya DMG bulunmaz.
 
@@ -24,7 +24,7 @@ Arayüz kontrolleri, derlenmiş JavaScript üzerinde bellek içi bir belge model
 
 - Ortam 127.0.0.1 adresinde port açmayı reddetti. Gerçek TCP aktarımı, açık ve kapalı port, zorlanmış TCP kesintisi, TCP sırasında iptal ve elle yeniden deneme dahil tests/check.py içindeki soket testleri bekliyor.
 - crates.io erişilemedi. Yerel önbellekte gerekli bağımlılıklar yoktu. Tauri masaüstü katmanı için cargo check tamamlanamadı. Başarılı çevrimiçi çözümleme henüz yapılmadığından bağımlılık kilitleri yok.
-- GitHub deposu ve erişimi sağlanmadı. İş akışı çalışmadı. Taşınabilir EXE, NSIS kurucu, Universal DMG, imza kontrolü, gerçek ikili dosyalarda kullanıcı adı ve klasör taraması bekliyor.
+- GitHub Actions iş akışı henüz çalıştırılmadı. Taşınabilir EXE, NSIS kurucu, Universal DMG, imza kontrolü, gerçek ikili dosyalarda kullanıcı adı ve klasör taraması bekliyor.
 - Gerçek PS4 veya PS5, macOS izin ekranı, Windows 10/11 ve WebView2 kurulum davranışı doğrulanmadı.
 
 ## Paketler çıktıktan sonra elle denenecekler
@@ -34,14 +34,32 @@ Arayüz kontrolleri, derlenmiş JavaScript üzerinde bellek içi bir belge model
 3. Kendi cihazında dosya seçme, sürükleme, gönderme, iptal ve elle yeniden denemeyi kontrol et. Gönderim sonucunu konsoldan doğrula.
 4. macOS’ta ilk bağlantı iznini ve izin kapalıyken hata metnini kontrol et. Yerel Ağ ayarları düğmesinin doğru bölümü açtığını doğrula.
 
-## Son çevrimdışı çalışmanın çıktısı
+<a name="english"></a>
+
+## English
+
+**1 January 2027 · Source version 1.0.0 · macOS arm64**
+
+TypeScript compiled successfully. All seven standalone Rust tests and four simulated UI tests passed. The UI tests use a simulated document and Tauri commands. They do not launch a native window.
+
+| Check | Result |
+| --- | --- |
+| Rust transfer logic | 7 passed, including cancellation, short writes and simulated timeouts |
+| TypeScript and UI | 4 passed, including validation, language, privacy, error and retry flows |
+| SHA-256 | Matched for 1 byte, 1 MiB and 100 MiB via file copies and OS pipes, with Turkish characters and spaces in filenames |
+| Static checks | Brand assets, configuration, workflow structure and sample path detection passed |
+
+**Pending checks.** The environment prevented the test receiver from binding a loopback socket. TCP transfers, disconnects and retries over a live socket remain unverified. The Rust dependencies were unavailable and the full Tauri check could not complete. GitHub Actions has not produced the Windows or macOS packages. Binary path inspection, signature checks and device tests are pending.
+
+After packaging, test both Windows launch options, macOS installation on Intel and Apple Silicon, the local network permission prompt, and a transfer to your own device. Check both languages, keyboard focus, privacy after restarting, file selection, drag and drop, cancellation and manual retry.
+
+## Son çevrimdışı çalışma / Latest offline run
 
 ```text
-
 running 7 tests
 test tests::errors ... ok
-test tests::reply ... ok
 test tests::targets ... ok
+test tests::reply ... ok
 test tests::timeout_uses_one_attempt_and_allows_manual_retry ... ok
 test tests::changed_file_is_rejected_before_transfer ... ok
 test tests::selection ... ok
@@ -49,16 +67,16 @@ test tests::partial_stall_cancel_retry ... ok
 
 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 
-File pump SHA-256 1 50868f20258bbc9cce0da2719e8654c108733dd2f663b8737c574ec0ead93eb3
+File pump SHA-256 1 2d3193691934124461809fb9bc7e671215099fc7d961bfbe31943d40d477c890
 Pipe SHA-256 1 OK
-File pump SHA-256 1048576 0b1582ee2616943444f513c0d17943ee4381ac1b550709a27d43871282c8a7f4
+File pump SHA-256 1048576 ea96febf32b4fa406a0b56bb4326791a786d0fa7e0a88fb326b8d83caa1fc000
 Pipe SHA-256 1048576 OK
-File pump SHA-256 104857600 5d9c2c8acfdba15d2a25b71498301b0389873236741edad94704da2eb79f3ee1
+File pump SHA-256 104857600 a546321accb149c1a32ba7bd03d0ff607f84e5997f6db0e0eb3bbd851c1de81b
 Pipe SHA-256 104857600 OK
-✔ bridge simulation: cancel, retry, failure, privacy, ELF warning and save (60.278834ms)
-✔ local IPv4, ports and mandatory fields (2.850084ms)
-✔ stream mode and response redaction (0.487875ms)
-✔ real controls, translations, errors and IPC bindings (0.868375ms)
+✔ bridge simulation: cancel, retry, failure, privacy, ELF warning and save (45.550291ms)
+✔ local IPv4, ports and mandatory fields (1.048292ms)
+✔ stream mode and response redaction (0.185625ms)
+✔ real controls, translations, errors and IPC bindings (0.37075ms)
 ℹ tests 4
 ℹ suites 0
 ℹ pass 4
@@ -66,5 +84,5 @@ Pipe SHA-256 104857600 OK
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 253.40625
+ℹ duration_ms 179.499042
 ```
