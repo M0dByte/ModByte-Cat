@@ -18,9 +18,24 @@
 </p>
 
 <p align="center">
-  <strong><a href="#turkce">Türkçe kılavuz</a>　·　<a href="#english">English guide</a></strong><br>
-  <a href="#win-demo">Windows</a>　·　<a href="#mac-demo">macOS</a>　·　<a href="#mac-install">macOS kurulumu / Installation</a>
+  <strong><a href="#turkce">Türkçe kılavuz</a>　·　<a href="#english">English guide</a></strong>
 </p>
+
+| Platform | Kurulum / Installation | Kullanım / Walkthrough |
+| :--- | :--- | :--- |
+| **Windows** | [Kurulum sihirbazı / Setup wizard](#win-install) | [Dosya gönderme / Send a file](#win-demo) |
+| **macOS** | [Sürükle ve bırak / Drag to install](#mac-install) | [Kayıtlı konsollar / Saved consoles](#mac-demo) |
+
+<sub>GIF’ler örnek verilerle hazırlanmış anlatımlardır. / The GIFs are illustrated guides using sample data.</sub>
+
+<a name="win-install"></a>
+
+## Windows · Kurulum sihirbazı / Setup wizard
+
+**ModByte-Cat-Setup-x64.exe** dosyasını aç. Dilini ve kurulum klasörünü seç. **Kur** düğmesine tıkla. Kurulum tamamlandığında uygulamayı çalıştırma seçeneğini işaretli bırakıp **Bitir**’e tıkla.<br>
+Open **ModByte-Cat-Setup-x64.exe**. Choose your language and installation folder, then click **Install**. Leave the launch option checked and click **Finish**.
+
+[![Windows’ta dil ve klasör seçimi, kurulum ve ilk açılış. Choosing a language and folder, installing and opening ModByte Cat on Windows.](docs/assets/windows-install.gif)](docs/assets/windows-install.gif)
 
 <a name="win-demo"></a>
 
@@ -31,15 +46,6 @@ Choose your console, enter its IP address and drop your file into the window. Th
 
 [![Windows’ta PS4 seçimi, IP girişi, dosyayı bırakma ve aktarım yüzdesi. Windows walkthrough with a sample file.](docs/assets/windows.gif)](docs/assets/windows.gif)
 
-<a name="mac-demo"></a>
-
-## macOS · Kayıtlı konsollar / Saved consoles
-
-Kayıtlı bir konsol seç. Yayın modunu açarak IP adresini ve kayıtlı adları ekranda gizleyebilirsin.<br>
-Choose a saved console. Turn on stream mode to hide IP addresses and saved names on screen.
-
-[![macOS’ta kayıtlı PS5 seçimi, yayın modu ve aktarım. Selecting a saved PS5, masking the address and sending a file.](docs/assets/macos.gif)](docs/assets/macos.gif)
-
 <a name="mac-install"></a>
 
 ## macOS · Sürükle ve bırak / Drag to install
@@ -49,7 +55,14 @@ Open the DMG and drag **ModByte Cat** into **Applications**. Eject the disk imag
 
 [![DMG dosyasının açılması, simgenin Uygulamalar klasörüne sürüklenmesi ve uygulamanın açılması. Illustrated macOS installation.](docs/assets/macos-install.gif)](docs/assets/macos-install.gif)
 
-<sub>GIF’ler örnek verilerle hazırlanmış anlatımlardır. / The GIFs are illustrated guides using sample data.</sub>
+<a name="mac-demo"></a>
+
+## macOS · Kayıtlı konsollar / Saved consoles
+
+Kayıtlı bir konsol seç. Yayın modunu açarak IP adresini ve kayıtlı adları ekranda gizleyebilirsin.<br>
+Choose a saved console. Turn on stream mode to hide IP addresses and saved names on screen.
+
+[![macOS’ta kayıtlı PS5 seçimi, yayın modu ve aktarım. Selecting a saved PS5, masking the address and sending a file.](docs/assets/macos.gif)](docs/assets/macos.gif)
 
 [v1.0.1 test sonuçları / Test results](https://github.com/M0dByte/ModByte-Cat/releases/tag/v1.0.1) · [Windows Portable](https://github.com/M0dByte/ModByte-Cat/actions/runs/53167017738)
 
@@ -68,7 +81,7 @@ Open the DMG and drag **ModByte Cat** into **Applications**. Eject the disk imag
 
 **[Windows ve macOS için indir](https://github.com/M0dByte/ModByte-Cat/releases/latest)** · [Derleme geçmişi](https://github.com/M0dByte/ModByte-Cat/actions/workflows/packages.yml)
 
-[Windows kullanımı](#win-demo) · [macOS kullanımı](#mac-demo) · [Mac’e kurulum](#mac-install)
+[Windows kurulumu](#win-install) · [Windows kullanımı](#win-demo) · [macOS kurulumu](#mac-install) · [macOS kullanımı](#mac-demo)
 
 ModByte Cat yalnızca seçtiğin dosyayı kendi konsoluna gönderir. Uygulama jailbreak yapmaz, içinde payload ya da oyun yoktur. Sony ile bağlantısı yoktur.
 
@@ -145,7 +158,7 @@ ModByte Cat’in kaynak kodu [MIT Lisansı](LICENSE) ile yayımlanır. Telif hak
 
 **[Download for Windows and macOS](https://github.com/M0dByte/ModByte-Cat/releases/latest)** · [Build history](https://github.com/M0dByte/ModByte-Cat/actions/workflows/packages.yml)
 
-[Windows walkthrough](#win-demo) · [macOS walkthrough](#mac-demo) · [Install on Mac](#mac-install)
+[Install on Windows](#win-install) · [Windows walkthrough](#win-demo) · [Install on Mac](#mac-install) · [macOS walkthrough](#mac-demo)
 
 ModByte Cat sends only the file you select to your own console. It does not jailbreak consoles and includes no payloads or games. It is independent of Sony.
 
