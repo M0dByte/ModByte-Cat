@@ -56,6 +56,12 @@ Get-FileHash -Algorithm SHA256 .\ModByte-Cat-Setup-x64.exe
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
+## macOS · DMG
+
+GitHub Actions, Universal uygulamayı Tauri ile derler. Ardından dmgbuild 1.6.7, ModByte Cat uygulaması ve `/Applications` bağlantısını aynı disk görüntüsüne yerleştirir. Finder ayarları `src-tauri/dmg/settings.py`, çift çözünürlüklü arka plan `src-tauri/dmg/ModByte.tiff` dosyasındadır. `python3 tests/dmg_layout.py` ile yerleşimi çevrimdışı denetleyebilirsin.
+
+GitHub Actions builds the universal app with Tauri, then packages it with dmgbuild 1.6.7. The 680 × 420 pt window uses a TIFF with 1× and 2× representations. The workflow verifies the disk image, mounts it read-only, checks both icon positions, the background, the Applications link and the app signature, then detaches it. Open the finished DMG in Finder to check the actual appearance and drag the app to Applications.
+
 ## Kaynaklar / References
 
 - [Tauri CLI](https://v2.tauri.app/reference/cli/) · [Windows installer](https://v2.tauri.app/distribute/windows-installer/) · [macOS signing](https://v2.tauri.app/distribute/sign/macos/)

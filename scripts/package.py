@@ -77,7 +77,7 @@ def build():
     OUTPUT.mkdir(exist_ok=False)
     target = "x86_64-pc-windows-msvc" if WIN else "universal-apple-darwin"
     run("npm.cmd" if WIN else "npm", "run", "tauri", "--", "build", "--target",target,
-        "--bundles", "nsis" if WIN else "dmg")
+        "--bundles", "nsis" if WIN else "app")
     release=ROOT/"src-tauri"/"target"/target/"release"
     if WIN:
         exe=release/"modbyte-cat.exe"
@@ -100,8 +100,9 @@ def build():
         signature=subprocess.run(["codesign","-dv","--verbose=4",app],capture_output=True,text=True,check=True)
         assert "Signature=adhoc" in signature.stderr
         audit(binary)
-        image=one(release/"bundle"/"dmg","*.dmg")
-        run("hdiutil","verify",image)
+        from mac_dmg import create_image
+        image = release / "bundle" / "dmg" / "ModByte-Cat-macOS-universal.dmg"
+        create_image(app, image, audit)
         publish(image,"ModByte-Cat-macOS-universal.dmg")
     with (OUTPUT/"SHA256SUMS.txt").open("w",encoding="ascii",newline="\n") as manifest:
         for path in sorted(OUTPUT.iterdir()):

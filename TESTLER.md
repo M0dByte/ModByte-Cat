@@ -9,6 +9,7 @@
 | Kontrol | Sonuç | Kapsam |
 | --- | --- | --- |
 | TypeScript 5.9.3 | Geçti | Strict denetimi, JavaScript üretimi ve yerel kaynakların taşınması |
+| macOS kurulum düzeni | 3/3 | TIFF boyutları ve çözünürlükleri, geçici klasörde gerçek Uygulamalar bağlantısı, örnek Finder verileriyle konum ve arka plan kontrolleri |
 | Rust 1.91.1 | 7/7 | Adresler, hata eşleme, yanıt, zaman aşımı, değişen dosya, dosya türü, kesinti ve iptal |
 | Node.js 26 | 4/4 | Arayüz denetleyicisi, IP ve port, çeviri ve komutlar, kayıt, maskeleme, uyarı, iptal, yeniden deneme |
 | Dosya bütünlüğü | 3/3 | Dosyadan dosyaya ve bağımsız süreçler arasında işletim sistemi borusu üzerinden SHA-256 eşleşti |
@@ -19,6 +20,8 @@
 Her bütünlük testinde adında boşluk ve Türkçe harf olan yeni bir dosya oluşturuldu. Rust, ham baytları seçilen dosyadan okudu. Python, oluşan çıktıları kaynağın SHA-256 değeriyle karşılaştırdı. 1 MiB tam olarak 1.048.576 bayttır. Girdiler her çalıştırmada rastgele üretilir. Alttaki özetler son çalışmaya özgüdür.
 
 Arayüz kontrolleri, derlenmiş JavaScript üzerinde bellek içi bir belge modeli ve sahte Tauri komutlarıyla çalıştı. Gerçek pencere, işletim sistemi dosya seçicisi veya Rust ile canlı iletişim sınanmadı. Rust zaman aşımı testleri gerçek bir uzak makineye bağlanmadan belirlenmiş hataları, iptal sinyalini, kısa yazmaları ve kısa bir test süresini kullandı.
+
+Kurulum testlerinde Finder penceresi açılmadı. Yerel ortamda dmgbuild indirilemedi. Disk görüntüsü oluşturma ve gerçek sürükle-bırak kurulumu bekliyor.
 
 ## Bekleyen kontroller
 
@@ -44,6 +47,7 @@ TypeScript compiled successfully. All seven standalone Rust tests and four simul
 
 | Check | Result |
 | --- | --- |
+| macOS installer layout | 3 passed for TIFF size and resolution, the Applications symlink in a temporary folder, and simulated Finder metadata |
 | Rust transfer logic | 7 passed, including cancellation, short writes and simulated timeouts |
 | TypeScript and UI | 4 passed, including validation, language, privacy, error and retry flows |
 | SHA-256 | Matched for 1 byte, 1 MiB and 100 MiB via file copies and OS pipes, with Turkish characters and spaces in filenames |
@@ -51,15 +55,15 @@ TypeScript compiled successfully. All seven standalone Rust tests and four simul
 
 **Pending checks.** The environment prevented the test receiver from binding a loopback socket. TCP transfers, disconnects and retries over a live socket remain unverified. The Rust dependencies were unavailable and the full Tauri check could not complete. GitHub Actions has not produced the Windows or macOS packages. Binary path inspection, signature checks and device tests are pending.
 
-After packaging, test both Windows launch options, macOS installation on Intel and Apple Silicon, the local network permission prompt, and a transfer to your own device. Check both languages, keyboard focus, privacy after restarting, file selection, drag and drop, cancellation and manual retry.
+The DMG tests used simulated Finder metadata. The actual disk image and installation remain unverified. After packaging, test both Windows launch options, macOS installation on Intel and Apple Silicon, the local network permission prompt, and a transfer to your own device. Check both languages, keyboard focus, privacy after restarting, file selection, drag and drop, cancellation and manual retry.
 
 ## Son çevrimdışı çalışma / Latest offline run
 
 ```text
 running 7 tests
 test tests::errors ... ok
-test tests::targets ... ok
 test tests::reply ... ok
+test tests::targets ... ok
 test tests::timeout_uses_one_attempt_and_allows_manual_retry ... ok
 test tests::changed_file_is_rejected_before_transfer ... ok
 test tests::selection ... ok
@@ -67,16 +71,16 @@ test tests::partial_stall_cancel_retry ... ok
 
 test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 
-File pump SHA-256 1 2d3193691934124461809fb9bc7e671215099fc7d961bfbe31943d40d477c890
+File pump SHA-256 1 7d8c5da7fd418379048e430b33dc8ffcda739e44326b8a5d647dc0ad81ed2157
 Pipe SHA-256 1 OK
-File pump SHA-256 1048576 ea96febf32b4fa406a0b56bb4326791a786d0fa7e0a88fb326b8d83caa1fc000
+File pump SHA-256 1048576 3de5e83610a142f8b562c9f308ef9baacae029d32b52e8b47e6151a6911ed15a
 Pipe SHA-256 1048576 OK
-File pump SHA-256 104857600 a546321accb149c1a32ba7bd03d0ff607f84e5997f6db0e0eb3bbd851c1de81b
+File pump SHA-256 104857600 c08044a69533fccacbab72a697c4bf38b8fc9cdfdf79b72b0ae139befe6c3044
 Pipe SHA-256 104857600 OK
-✔ bridge simulation: cancel, retry, failure, privacy, ELF warning and save (45.550291ms)
-✔ local IPv4, ports and mandatory fields (1.048292ms)
-✔ stream mode and response redaction (0.185625ms)
-✔ real controls, translations, errors and IPC bindings (0.37075ms)
+✔ bridge simulation: cancel, retry, failure, privacy, ELF warning and save (44.119417ms)
+✔ local IPv4, ports and mandatory fields (1.122375ms)
+✔ stream mode and response redaction (0.17275ms)
+✔ real controls, translations, errors and IPC bindings (0.348375ms)
 ℹ tests 4
 ℹ suites 0
 ℹ pass 4
@@ -84,5 +88,13 @@ Pipe SHA-256 104857600 OK
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 179.499042
+ℹ duration_ms 173.6725
+test_artwork (__main__.Installer.test_artwork) ... ok
+test_layout (__main__.Installer.test_layout) ... ok
+test_real_shortcut_and_missing_background (__main__.Installer.test_real_shortcut_and_missing_background) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.012s
+
+OK
 ```

@@ -42,6 +42,11 @@ jobs:
         run: python tests/check.py
       - name: Desktop integration
         run: cargo check --manifest-path src-tauri/Cargo.toml
+      - name: Check Finder layout and drag-and-drop target
+        if: runner.os == 'macOS'
+        run: |
+          python -m pip install --disable-pip-version-check "dmgbuild==1.6.7"
+          python tests/dmg_layout.py
       - name: Package and inspect
         run: python scripts/package.py
       - uses: actions/upload-artifact@v7

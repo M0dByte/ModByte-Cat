@@ -39,7 +39,7 @@ Paketler hazır olduğunda işletim sistemine uygun dosyayı seç. Önce dosyan�
 <details>
 <summary><strong>macOS 13+ · Apple Silicon ve Intel</strong> — Kurulum ve yerel ağ izni</summary>
 
-1. `ModByte-Cat-macOS-universal.dmg` dosyasını aç. ModByte Cat’i **Uygulamalar** klasörüne sürükle, disk görüntüsünü çıkar ve uygulamayı oradan aç.
+1. `ModByte-Cat-macOS-universal.dmg` dosyasını aç. Soldaki **ModByte Cat** simgesini sağdaki **Uygulamalar** klasörüne sürükleyip bırak. Kopyalama bitince disk görüntüsünü çıkar ve ModByte Cat’i Uygulamalar’dan aç.
 2. Uygulama geçici bir imza taşır (ad hoc). Apple noter onayı yoktur. Geliştirici doğrulanamadı uyarısı alırsan ve kaynağı doğruladıysan **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünde ModByte Cat için **Yine de Aç** seçeneğini kullanabilirsin.
 3. macOS 15 veya sonrasında ilk gönderimde yerel ağ izni istenebilir. Gerekirse **Gizlilik ve Güvenlik → Yerel Ağ** bölümünde ModByte Cat’e izin verip gönderimi yeniden başlat.
 
@@ -106,7 +106,7 @@ Once packages are available, choose the file for your operating system. Compare 
 <details>
 <summary><strong>macOS 13+ · Apple Silicon and Intel</strong> — Installation and local network access</summary>
 
-1. Open `ModByte-Cat-macOS-universal.dmg`. Drag ModByte Cat to **Applications**, eject the disk image and launch the app from Applications.
+1. Open `ModByte-Cat-macOS-universal.dmg`. Drag the **ModByte Cat** icon on the left to the **Applications** folder on the right. Wait for the copy to finish, eject the disk image and open ModByte Cat from Applications.
 2. The app has an ad hoc signature and lacks Apple notarization. If macOS cannot verify the developer and you have verified the source, open **System Settings → Privacy & Security** and choose **Open Anyway** for ModByte Cat if available.
 3. On macOS 15 or later, you may see a local network prompt on the first transfer. If needed, enable ModByte Cat under **Privacy & Security → Local Network** and start the transfer again.
 
