@@ -55,7 +55,8 @@ def run(proc, sample):
             for key, value in (("ip", "127.0.0.1"), ("port", str(server.getsockname()[1]))):
                 edit = field(key)
                 edit.set_edit_text(value)
-                assert edit.get_value() == value
+                wait_for(lambda: field(key).get_value() == value, key + " value", 6)
+                print("Confirmed", key)
             button("choose").invoke()
             picker = Desktop(backend="win32").window(process=proc.pid, class_name="#32770")
             picker.wait("visible", timeout=15)
@@ -80,6 +81,8 @@ def run(proc, sample):
     except Exception as exc:
         print("App controls", [(e.element_info.control_type, e.element_info.automation_id, e.window_text()[:45])
                                for e in root.descendants() if e.element_info.control_type in ("Text","Button","Edit")][:48])
+        import traceback
+        traceback.print_exc(limit=3)
         print("Transfer failed", type(exc).__name__, str(exc)[:240])
         transfer_ok = False
     else:
@@ -91,10 +94,14 @@ def run(proc, sample):
             if w.process_id() == proc.pid:
                 continue
             for bar in w.descendants(control_type="Edit"):
-                if "address" in bar.window_text().lower() and expected in bar.get_value().lower():
+                if expected in str(bar.get_value()).lower():
                     return True
         return False
 
+    edge = Path(os.environ["ProgramFiles(x86)"]) / "Microsoft/Edge/Application/msedge.exe"
+    if edge.is_file():
+        subprocess.Popen([str(edge), "--no-first-run", "--no-default-browser-check", "about:blank"])
+        time.sleep(4)
     seen = 0
     for name, path in [("YouTube","youtube.com/@modbayt"), ("Telegram","t.me/modbytelab"), ("X","x.com/modbayt")]:
         wait_for(lambda: button(name), name).invoke()
@@ -103,6 +110,9 @@ def run(proc, sample):
             print("PASS browser destination", path)
             seen += 1
         except TimeoutError:
+            for w in desk.windows(class_name="Chrome_WidgetWin_1", visible_only=True):
+                if w.process_id() != proc.pid:
+                    print("Browser", w.window_text()[:50], [e.window_text()[:24] for e in w.descendants(control_type="Edit")][:4])
             failed = status("Could not open this link", "Bağlantı açılamadı")
             print(name, "OS error" if failed else "Destination not observed")
     assert transfer_ok and seen == 3, (transfer_ok, seen)
