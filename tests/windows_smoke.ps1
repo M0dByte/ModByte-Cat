@@ -38,9 +38,23 @@ Test-ModByteWindow $portable
 Write-Output 'Checking per-user installation'
 $installer = Start-Process -FilePath $setup -ArgumentList "/S /D=$destination" -PassThru
 if (!$installer.WaitForExit(120000) -or $installer.ExitCode -ne 0) { throw 'Installer did not finish successfully' }
-$expected = (Get-FileHash $portable -Algorithm SHA256).Hash
+# Tauri patches the one bundle-type marker before NSIS compression, then
+# restores the original portable file. Require every other byte to match.
+$expected = @'
+import hashlib
+from pathlib import Path
+import sys
+
+source = Path(sys.argv[1]).read_bytes()
+marker = b"__TAURI_BUNDLE_TYPE_VAR_UNK"
+if source.count(marker) != 1:
+    raise ValueError("Expected exactly one Tauri bundle marker")
+patched = source.replace(marker, b"__TAURI_BUNDLE_TYPE_VAR_NSS")
+print(hashlib.sha256(patched).hexdigest())
+'@ | python - $portable
+if ($LASTEXITCODE -ne 0) { throw 'Cannot compute the expected NSIS digest' }
 $matchesInInstall = @(Get-ChildItem -LiteralPath $destination -File -Filter '*.exe' | Where-Object {
     (Get-FileHash $_.FullName -Algorithm SHA256).Hash -eq $expected
 })
-if ($matchesInInstall.Count -ne 1) { throw 'Installed program does not match the portable executable' }
+if ($matchesInInstall.Count -ne 1) { throw 'Unexpected installed executable content' }
 Test-ModByteWindow $matchesInInstall[0].FullName

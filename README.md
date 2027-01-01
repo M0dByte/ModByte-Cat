@@ -19,7 +19,9 @@
 
 ## Türkçe
 
-**1.0.0** &nbsp; [Windows ve macOS paketleri](https://github.com/M0dByte/ModByte-Cat/actions/workflows/packages.yml) · GitHub’a giriş yapıp son başarılı derlemenin **Artifacts** bölümünü aç. [Test raporunu incele](TESTLER.md) veya [derleme adımlarına geç](docs/BUILD.md).
+**[Windows ve macOS için indir](https://github.com/M0dByte/ModByte-Cat/releases/latest)** · [Derleme geçmişi](https://github.com/M0dByte/ModByte-Cat/actions/workflows/packages.yml)
+
+[Test raporunu incele](TESTLER.md) veya [derleme adımlarına geç](docs/BUILD.md).
 
 ModByte Cat yalnızca seçtiğin dosyayı kendi konsoluna gönderir. Uygulama jailbreak yapmaz, içinde payload ya da oyun yoktur. Sony ile bağlantısı yoktur.
 
@@ -86,7 +88,9 @@ Bilgisayarını ve konsolunu aynı güvenilir ağa bağla. Konsolundaki alıcın
 
 ## English
 
-**1.0.0** &nbsp; [Windows and macOS packages](https://github.com/M0dByte/ModByte-Cat/actions/workflows/packages.yml) · Sign in to GitHub and open **Artifacts** on the latest successful run. [Review the test results](TESTLER.md#english) or [build from source](docs/BUILD.md).
+**[Download for Windows and macOS](https://github.com/M0dByte/ModByte-Cat/releases/latest)** · [Build history](https://github.com/M0dByte/ModByte-Cat/actions/workflows/packages.yml)
+
+[Review the test results](TESTLER.md#english) or [build from source](docs/BUILD.md).
 
 ModByte Cat sends only the file you select to your own console. It does not jailbreak consoles and includes no payloads or games. It is independent of Sony.
 

@@ -58,9 +58,9 @@ shasum -a 256 -c SHA256SUMS.txt
 
 ## Windows · EXE
 
-GitHub’ın geçici Windows makinesi taşınabilir uygulamayı açar, kurucuyu ayrı bir klasörde sessizce çalıştırır ve kurulan dosyanın SHA-256 değerini karşılaştırır. Her iki uygulama penceresinin yanıt verdiğini kontrol eder. Windows 10 ve 11’de etkileşimli kurulum ayrıca denenmelidir.
+GitHub’ın geçici Windows makinesi taşınabilir uygulamayı açar, kurucuyu ayrı bir klasörde sessizce çalıştırır ve kurulu dosyanın SHA-256 değerini doğrular. Beklenen değer hesaplanırken taşınabilir dosyada yalnızca Tauri’nin üç baytlık NSIS tür işareti değiştirilir. Her iki uygulama penceresinin yanıt verdiğini kontrol eder. Windows 10 ve 11’de etkileşimli kurulum ayrıca denenmelidir.
 
-The disposable Windows runner launches the portable app, runs the installer silently into a fresh folder, compares the installed executable against the portable file and checks that both windows respond. The interactive setup still needs a manual test on Windows 10 and 11.
+The disposable Windows runner launches the portable app, runs the installer silently into a fresh folder, checks the installed executable against the portable file with only Tauri’s three-byte NSIS marker changed and checks that both windows respond. The interactive setup still needs a manual test on Windows 10 and 11.
 
 ## macOS · DMG
 
