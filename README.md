@@ -2,18 +2,65 @@
 <p align="center">
   <img src="docs/assets/modbyte-cat.svg" width="100%" alt="ModByte Cat · Windows 10/11 x64 · macOS 13+ · PS5 &amp; PS4">
 </p>
+
 <p align="center">
-  <strong><a href="#turkce">Türkçe</a>　·　<a href="#english">English</a></strong>　 ·　 <a href="docs/BUILD.md">Derleme / Build</a>　 ·　 <a href="TESTLER.md">Testler / Tests</a>
-</p>
-<p align="center">
-  Bilgisayarından kendi konsoluna yerel ağ üzerinden tek dosya gönder.<br>
-  Send a file from your computer to your own console over your local network.
+  <strong>Yerel ağ üzerinden kendi konsoluna bir dosya gönder.</strong><br>
+  Send a file to your own console over your local network.
 </p>
 
 <p align="center">
-  <img src="docs/assets/interface.png" width="100%" alt="Türkçe PS5 ekranı gönderime hazır. English PS4 preview shows a transfer at 64%.">
-  <br><sub>Arayüz önizlemesi · Interface preview</sub>
+  <a href="https://github.com/M0dByte/ModByte-Cat/releases/latest/download/ModByte-Cat-Setup-x64.exe"><img width="32%" src="docs/assets/download-setup.png" alt="Windows x64 kurucusunu indir / Download Windows installer"></a>
+  <a href="https://github.com/M0dByte/ModByte-Cat/releases/latest/download/ModByte-Cat-Windows-x64.exe"><img width="32%" src="docs/assets/download-portable.png" alt="Windows x64 taşınabilir sürümü indir / Download portable EXE"></a>
+  <a href="https://github.com/M0dByte/ModByte-Cat/releases/latest/download/ModByte-Cat-macOS-universal.dmg"><img width="32%" src="docs/assets/download-dmg.png" alt="macOS Universal DMG indir / Download for Apple silicon and Intel"></a>
 </p>
+<p align="center">
+  <a href="https://github.com/M0dByte/ModByte-Cat/releases/latest">Son sürüm / Latest release</a>　·　<a href="https://github.com/M0dByte/ModByte-Cat/releases/latest/download/SHA256SUMS.txt">SHA-256</a>　·　<a href="TESTLER.md">Testler / Tests</a>　·　<a href="docs/BUILD.md">Derleme / Build</a>
+</p>
+
+<p align="center">
+  <strong><a href="#turkce">Türkçe kılavuz</a>　·　<a href="#english">English guide</a></strong><br>
+  <a href="#win-demo">Windows</a>　·　<a href="#mac-demo">macOS</a>　·　<a href="#mac-install">macOS kurulumu / Installation</a>
+</p>
+
+<a name="win-demo"></a>
+
+## Windows · Dosya gönderme / Send a file
+
+Konsolu seç, IP adresini gir ve dosyanı pencereye bırak. Port otomatik olarak doldurulur.<br>
+Choose your console, enter its IP address and drop your file into the window. The app fills in the port.
+
+[![Windows’ta PS4 seçimi, IP girişi, dosyayı bırakma ve aktarım yüzdesi. Windows walkthrough with a sample file.](docs/assets/windows.gif)](docs/assets/windows.gif)
+
+<a name="mac-demo"></a>
+
+## macOS · Kayıtlı konsollar / Saved consoles
+
+Kayıtlı bir konsol seç. Yayın modunu açarak IP adresini ve kayıtlı adları ekranda gizleyebilirsin.<br>
+Choose a saved console. Turn on stream mode to hide IP addresses and saved names on screen.
+
+[![macOS’ta kayıtlı PS5 seçimi, yayın modu ve aktarım. Selecting a saved PS5, masking the address and sending a file.](docs/assets/macos.gif)](docs/assets/macos.gif)
+
+<a name="mac-install"></a>
+
+## macOS · Sürükle ve bırak / Drag to install
+
+DMG’yi açıp **ModByte Cat** simgesini **Uygulamalar** klasörüne sürükle. Kopyalama bittikten sonra disk görüntüsünü çıkar.<br>
+Open the DMG and drag **ModByte Cat** into **Applications**. Eject the disk image once the copy finishes.
+
+[![DMG dosyasının açılması, simgenin Uygulamalar klasörüne sürüklenmesi ve uygulamanın açılması. Illustrated macOS installation.](docs/assets/macos-install.gif)](docs/assets/macos-install.gif)
+
+<sub>GIF’ler örnek verilerle hazırlanmış anlatımlardır. / The GIFs are illustrated guides using sample data.</sub>
+
+[v1.0.1 test sonuçları / Test results](https://github.com/M0dByte/ModByte-Cat/releases/tag/v1.0.1) · [Windows Portable](https://github.com/M0dByte/ModByte-Cat/actions/runs/53167017738)
+
+<details>
+<summary><strong>Hareketsiz arayüz önizlemesi / Static interface preview</strong></summary>
+
+![Türkçe ve İngilizce arayüz / Turkish and English interface](docs/assets/interface.png)
+
+</details>
+
+---
 
 <a name="turkce"></a>
 
@@ -21,7 +68,7 @@
 
 **[Windows ve macOS için indir](https://github.com/M0dByte/ModByte-Cat/releases/latest)** · [Derleme geçmişi](https://github.com/M0dByte/ModByte-Cat/actions/workflows/packages.yml)
 
-[Test raporunu incele](TESTLER.md) veya [derleme adımlarına geç](docs/BUILD.md).
+[Windows kullanımı](#win-demo) · [macOS kullanımı](#mac-demo) · [Mac’e kurulum](#mac-install)
 
 ModByte Cat yalnızca seçtiğin dosyayı kendi konsoluna gönderir. Uygulama jailbreak yapmaz, içinde payload ya da oyun yoktur. Sony ile bağlantısı yoktur.
 
@@ -41,7 +88,7 @@ ModByte Cat yalnızca seçtiğin dosyayı kendi konsoluna gönderir. Uygulama ja
 <details>
 <summary><strong>macOS 13+ · Apple Silicon ve Intel</strong> — Kurulum ve yerel ağ izni</summary>
 
-1. `ModByte-Cat-macOS-universal.dmg` dosyasını aç. Soldaki **ModByte Cat** simgesini sağdaki **Uygulamalar** klasörüne sürükleyip bırak. Kopyalama bitince disk görüntüsünü çıkar ve ModByte Cat’i Uygulamalar’dan aç.
+1. `ModByte-Cat-macOS-universal.dmg` dosyasını aç. Soldaki **ModByte Cat** simgesini sağdaki **Uygulamalar** klasörüne sürükleyip bırak. Sürükleyemezsen simgeyi seçip **⌘C** ile kopyala, **Uygulamalar** klasörünü aç ve **⌘V** ile yapıştır. Kopyalama bitince disk görüntüsünü çıkar ve ModByte Cat’i Uygulamalar’dan aç.
 2. Uygulama geçici bir imza taşır (ad hoc). Apple noter onayı yoktur. Geliştirici doğrulanamadı uyarısı alırsan ve kaynağı doğruladıysan **Sistem Ayarları → Gizlilik ve Güvenlik** bölümünde ModByte Cat için **Yine de Aç** seçeneğini kullanabilirsin.
 3. macOS 15 veya sonrasında ilk gönderimde yerel ağ izni istenebilir. Gerekirse **Gizlilik ve Güvenlik → Yerel Ağ** bölümünde ModByte Cat’e izin verip gönderimi yeniden başlat.
 
@@ -98,7 +145,7 @@ ModByte Cat’in kaynak kodu [MIT Lisansı](LICENSE) ile yayımlanır. Telif hak
 
 **[Download for Windows and macOS](https://github.com/M0dByte/ModByte-Cat/releases/latest)** · [Build history](https://github.com/M0dByte/ModByte-Cat/actions/workflows/packages.yml)
 
-[Review the test results](TESTLER.md#english) or [build from source](docs/BUILD.md).
+[Windows walkthrough](#win-demo) · [macOS walkthrough](#mac-demo) · [Install on Mac](#mac-install)
 
 ModByte Cat sends only the file you select to your own console. It does not jailbreak consoles and includes no payloads or games. It is independent of Sony.
 
@@ -118,7 +165,7 @@ Choose the file for your operating system. Compare its SHA-256 digest with `SHA2
 <details>
 <summary><strong>macOS 13+ · Apple Silicon and Intel</strong> — Installation and local network access</summary>
 
-1. Open `ModByte-Cat-macOS-universal.dmg`. Drag the **ModByte Cat** icon on the left to the **Applications** folder on the right. Wait for the copy to finish, eject the disk image and open ModByte Cat from Applications.
+1. Open `ModByte-Cat-macOS-universal.dmg`. Drag the **ModByte Cat** icon on the left to the **Applications** folder on the right. You can also select the icon, press **⌘C**, open **Applications** and press **⌘V**. Wait for the copy to finish, eject the disk image and open ModByte Cat from Applications.
 2. The app has an ad hoc signature and lacks Apple notarization. If macOS cannot verify the developer and you have verified the source, open **System Settings → Privacy & Security** and choose **Open Anyway** for ModByte Cat if available.
 3. On macOS 15 or later, you may see a local network prompt on the first transfer. If needed, enable ModByte Cat under **Privacy & Security → Local Network** and start the transfer again.
 
